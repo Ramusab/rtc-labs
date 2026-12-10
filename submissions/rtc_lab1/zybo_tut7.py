@@ -1,0 +1,56 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Tue Mar  9 18:59:55 2021
+@author: Net
+$list 60
+$comment List operations, iterations, enumerations
+"""
+import time
+
+list1 = []                 # create empty list
+print('type=',type(list1), 'content=',list1)
+
+list2 = [0]                # create list
+print('type=',type(list2), 'content=',list2)
+
+list3 = [0]*6              # create list
+print('type=',type(list3), 'content=',list3)
+
+list3.append('a')          # append element to list
+list3.append('b')          # append element to list
+print('type=',type(list3), 'content=',list3)
+
+list4 = [i for i in range(8)]
+print('type=',type(list4), 'content=',list4)
+
+list4 = [i*i+1 for i in range(8)]
+print('type=',type(list4), 'content=',list4)
+
+for item in list4:
+    print(item)
+
+for item in list4:
+    print(item,end=',')
+print('\n')
+
+for i,item in enumerate(list3):
+    print('{:4d}\t{}'.format(i,item))
+
+#==============================================================================
+#
+# TODO: create a list of 10 elements, containing odd numbers in ascending order,
+#       starting from 4, and print the list
+#==============================================================================
+# ===== SOLUTION =====
+# 4 itself is even, so the first odd number >= 4 is 5.
+# Odd number k (k = 0..9) is 5 + 2k  ->  5, 7, ..., 23
+odd_list = [5 + 2*k for k in range(10)]
+print('\nodd numbers starting from 4:', odd_list)
+
+# Equivalent with range(start, stop, step):
+odd_list2 = list(range(5, 5 + 2*10, 2))
+print('same with range():           ', odd_list2)
+# ===== END SOLUTION =====
+
+while True:
+    time.sleep(1)
